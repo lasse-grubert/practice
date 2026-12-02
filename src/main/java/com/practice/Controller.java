@@ -11,11 +11,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class Controller {
 
     @GetMapping()
-    public String helloName(@RequestParam(value = "name", required = false, defaultValue = "") String name) {
+    public String helloName(@RequestParam(value = "name", defaultValue = "World") String name) {
         if ("lace".equals(name)) {
             return "Hello Lace!";
         }
-        else if (name == null) {
+        if ("World".equals(name)) {
             return "Hello World!";
         }
         else {

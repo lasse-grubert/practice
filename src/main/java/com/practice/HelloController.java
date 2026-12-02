@@ -8,18 +8,16 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/hello")
-public class Controller {
+public class HelloController {
 
     @GetMapping()
-    public String helloName(@RequestParam(value = "name", defaultValue = "World") String name) {
+    public String helloName(@RequestParam(defaultValue = "World") String name) {
         if ("lace".equals(name)) {
             return "Hello Lace!";
         }
         if ("World".equals(name)) {
             return "Hello World!";
         }
-        else {
-            return "Unknown name: " + name;
-        }
+        return "Unknown name: " + name;
     }
 }

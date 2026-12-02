@@ -1,7 +1,5 @@
 package com.practice;
 
-
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -57,15 +55,24 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<List<Book>> updateBook(@PathVariable UUID id, @RequestBody Book newBook) {
+    public ResponseEntity<Book> updateBook(@PathVariable UUID id, @RequestBody Book newBook) {
         for (Book oldBook : books) {
             if (oldBook.id().equals(id)) {
                 Integer index = books.indexOf(oldBook);
                 books.set(index, updateBook(id, newBook.title(), newBook.author(), newBook.year()));
-                return ResponseEntity.ok(books);
+                return ResponseEntity.ok(books.get(index));
             }
         }
         return ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity deleteBook(@PathVariable UUID id) {
+       boolean remove =  books.removeIf(book -> book.id().equals(id));
+       if (remove) {
+           return ResponseEntity.noContent().build();
+       }
+       return ResponseEntity.notFound().build();
     }
 
 }

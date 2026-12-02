@@ -1,6 +1,9 @@
 package com.practice;
 
 
+import org.apache.coyote.Response;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,20 +36,32 @@ public class BookController {
     }
 
     @GetMapping("/{id}")
-    public Book getBookById(@PathVariable UUID id) {
+    public ResponseEntity<Book> getBookById(@PathVariable UUID id) {
         for (Book book : books) {
             if (book.id().equals(id)) {
-                return book;
+                return ResponseEntity.ok(book);
             }
         }
-        return null;
+        return ResponseEntity.notFound().build();
     }
 
     @PostMapping
-    public Book addBook(@RequestBody Book book) {
+    public ResponseEntity<Book> addBook(@RequestBody Book book) {
         Book newBook = createBook(book.title(), book.author(), book.year());
         books.add(newBook);
-        return newBook;
+        return ResponseEntity.status(HttpStatus.CREATED).body(newBook);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<List<Book>> updateBook(@PathVariable UUID id, @RequestBody Book newBook) {
+        for (Book oldBook : books) {
+            if (oldBook.id().equals(id)) {
+                Integer index = books.indexOf(oldBook);
+                books.set(index, createBook(newBook.title(), newBook.author(), newBook.year()));
+                return ResponseEntity.ok(books);
+            }
+        }
+        return ResponseEntity.notFound().build();
     }
 
 }

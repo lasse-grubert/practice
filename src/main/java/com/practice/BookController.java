@@ -24,6 +24,10 @@ public class BookController {
         return new Book(id, title, author, year);
     }
 
+    private Book updateBook(UUID id, String title, String author, Integer year) {
+        return new Book(id, title, author, year);
+    }
+
     private Book book = createBook("The Hobbit", "J.R.R Tolkien", 1937);
     private Book book2 = createBook("The Lord of the Rings", "", 1954);
     private Book book3 = createBook( "The Hitchhiker's Guide to the Galaxy", "", 1979);
@@ -57,7 +61,7 @@ public class BookController {
         for (Book oldBook : books) {
             if (oldBook.id().equals(id)) {
                 Integer index = books.indexOf(oldBook);
-                books.set(index, createBook(newBook.title(), newBook.author(), newBook.year()));
+                books.set(index, updateBook(id, newBook.title(), newBook.author(), newBook.year()));
                 return ResponseEntity.ok(books);
             }
         }

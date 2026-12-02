@@ -1,8 +1,11 @@
 plugins {
     id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+
 }
 
-group = 'lace'
+group = 'com.exercise'
 version = '1.0-SNAPSHOT'
 
 repositories {
@@ -10,6 +13,8 @@ repositories {
 }
 
 dependencies {
+    implementation("org.springframework.boot:spring-boot:4.2.0")
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
